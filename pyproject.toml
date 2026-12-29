@@ -52,7 +52,9 @@ dev = [
     "ipython>=7.34.0",
 ]
 
-[[tool.uv.index]]
-name = "literati"
-url = "https://sonatype-nexus.literati.dev/repository/pypi-all/simple"
-default = true
+[tool.uv]
+# The cooldown below needs uv 0.12.
+required-version = ">=0.12"
+# Never lock a release younger than a week. To take one early (a security fix, say), give that
+# package a date in `exclude-newer-package` here; a command-line override won't pass `uv lock --check`.
+exclude-newer = "7 days"

@@ -29,8 +29,10 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Recognition"
 ]
 dependencies = [
-    "transformers>=4.17.0",
-    "onnxruntime>=1.10.0",
+    "transformers>=4.17.0,<5",  # 5.0 removed CLIPProcessor.feature_extractor
+    # onnxruntime 1.27 computes slightly different vectors with the same model (cosine 0.996),
+    # so they no longer match the ones already stored
+    "onnxruntime>=1.10.0,<1.27",
     "Pillow",
     "tqdm",
     "scikit-learn"
